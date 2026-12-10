@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   FiPlay,
   FiRefreshCw,
@@ -141,6 +141,11 @@ export default function AutomationSimulator() {
   const [running, setRunning] = useState(false);
   const [output, setOutput] = useState<Record<string, unknown> | null>(null);
 
+  // Bumped on every run start, tab switch, and reset so a stale in-flight
+  // run() loop (still ticking from a closure captured before the switch)
+  // can detect it's no longer current and stop touching state.
+  const generationRef = useRef(0);
+
   const fillSample = () => {
     const sample: Record<string, string> = {};
     wf.inputs.forEach((f) => (sample[f.key] = f.sample));
@@ -148,23 +153,32 @@ export default function AutomationSimulator() {
   };
 
   const reset = () => {
+    generationRef.current += 1;
+    setRunning(false);
     setStepState([]);
     setOutput(null);
     setInputs({});
   };
 
   const run = async () => {
+    if (running) return;
+
+    const generation = ++generationRef.current;
+    const isCurrent = () => generationRef.current === generation;
+
     setRunning(true);
     setOutput(null);
     setStepState(wf.steps.map(() => "todo"));
 
     for (let i = 0; i < wf.steps.length; i++) {
+      if (!isCurrent()) return;
       setStepState((prev) => {
         const next = [...prev];
         next[i] = "running";
         return next;
       });
       await new Promise((r) => setTimeout(r, wf.steps[i].ms));
+      if (!isCurrent()) return;
       setStepState((prev) => {
         const next = [...prev];
         next[i] = "done";
@@ -172,6 +186,7 @@ export default function AutomationSimulator() {
       });
     }
 
+    if (!isCurrent()) return;
     setOutput(wf.output(inputs));
     setRunning(false);
   };
@@ -203,6 +218,8 @@ export default function AutomationSimulator() {
               <button
                 key={w.id}
                 onClick={() => {
+                  generationRef.current += 1;
+                  setRunning(false);
                   setActiveId(w.id);
                   setStepState([]);
                   setOutput(null);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
@@ -19,10 +20,14 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Lay · Automation Engineer",
+  metadataBase: new URL("https://portfolio-kanokporn.vercel.app"),
+  title: "Lay · AI Automation Specialist",
   description:
-    "ERP Developer & Automation Engineer at AIS. Enterprise SAP automation (S/4HANA, Build Process Automation, BTP), RPA (UiPath, Blue Prism, Power Automate), Document AI, and self-built LINE Bot production system. First-Class Honors graduate in Computer & Robotics Engineering.",
+    "AI Automation Specialist — building production workflows with Python, SQL, and workflow orchestration. Enterprise SAP S/4HANA automation (AI Builder OCR, UiPath, Blue Prism, Power Automate) plus a self-built LINE bot suite: 83% ops cut, 0 silent failures over 16+ weeks, p95 < 1.5s.",
   keywords: [
+    "AI Automation Specialist",
+    "AI-Augmented Engineering",
+    "AI Tools",
     "ERP Developer",
     "Automation Engineer",
     "Process Automation Specialist",
@@ -49,10 +54,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Kanokporn Hudsree" }],
   openGraph: {
-    title: "Kanokporn Hudsree — ERP Developer & Automation Engineer",
+    title: "Kanokporn Hudsree — AI Automation Specialist",
     description:
-      "Enterprise Automation across SAP, RPA, and AI-powered Workflows — built with production-grade logging, error handling, and measurable outcomes.",
-    url: "https://laykanokporn.com",
+      "RPA · SAP S/4HANA · Workflow Orchestration — systems that are observable, resilient, accountable. 83% ops cut · 0 silent failures · p95 < 1.5s in production.",
+    url: "https://portfolio-kanokporn.vercel.app",
     siteName: "Kanokporn Hudsree — Portfolio",
     images: [
       {
@@ -67,8 +72,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kanokporn Hudsree — ERP Developer & Automation Engineer",
-    description: "SAP · UiPath · Power Automate · SAP Build · Production-Grade Automation.",
+    title: "Kanokporn Hudsree — AI Automation Specialist",
+    description: "RPA · SAP S/4HANA · Workflow Orchestration — observable, resilient, accountable. 83% ops cut · 0 silent failures.",
     images: ["/profile.jpg"]
   },
   icons: {
@@ -76,6 +81,44 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.svg"],
     apple: [{ url: "/logo.jpg" }]
   }
+};
+
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateModified: "2026-07-03",
+  mainEntity: {
+    "@type": "Person",
+    name: "Kanokporn Hudsree",
+    alternateName: "Lay",
+    jobTitle: "AI Automation Specialist — RPA, SAP S/4HANA & Workflow Orchestration",
+    description:
+      "Building production workflows with Python, SQL, and workflow orchestration. Enterprise SAP S/4HANA automation in production at AIS.",
+    email: "mailto:laybabaka@gmail.com",
+    url: "https://portfolio-kanokporn.vercel.app",
+    address: { "@type": "PostalAddress", addressLocality: "Bangkok", addressCountry: "TH" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Bangkok University" },
+    worksFor: { "@type": "Organization", name: "AIS (Advanced Info Service)" },
+    knowsAbout: [
+      "SAP S/4HANA",
+      "SAP Build Process Automation",
+      "UiPath",
+      "Blue Prism",
+      "Power Automate",
+      "AI Builder OCR",
+      "Robotic Process Automation",
+      "Intelligent Document Processing",
+      "AI-Augmented Engineering",
+      "Python",
+      "Google Apps Script",
+      "LINE Messaging API",
+      "Computer Vision",
+    ],
+    sameAs: [
+      "https://www.linkedin.com/in/laykanokporn",
+      "https://github.com/LayKanokporn",
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -88,7 +131,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} font-sans antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+        />
         <Providers>{children}</Providers>
+        <SpeedInsights />
       </body>
     </html>
   );

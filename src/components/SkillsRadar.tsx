@@ -199,7 +199,7 @@ const SkillsRadar: React.FC<SkillsRadarProps> = ({ skills, size = 300 }) => {
         cancelAnimationFrame(animationId.current);
       }
     };
-  }, [skills, size, hoveredSkill]);
+  }, [skillsData, size, hoveredSkill]);
 
   return (
     <div className="flex flex-col items-center space-y-4">

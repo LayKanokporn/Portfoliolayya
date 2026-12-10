@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://portfolio-kanokporn.vercel.app/sitemap.xml
+
+# Comment: Allow all crawlers, except block API routes (internal only)

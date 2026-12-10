@@ -8,3 +8,8 @@ build/
 .env.local
 
 *.log
+*.tsbuildinfo
+
+# Gated employer/internship documents: never commit
+private-docs/
+.claude/

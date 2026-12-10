@@ -322,3 +322,49 @@ html {
 ::-webkit-scrollbar-track {
   background: var(--surface);
 }
+
+/* Flow connectors — dashes travel in the direction data moves. */
+.flow-dash {
+  background-image: repeating-linear-gradient(90deg, #1a56db 0 6px, transparent 6px 11px);
+  background-size: 22px 2px;
+  animation: flow-dash 0.9s linear infinite;
+}
+.flow-dash-error {
+  background-image: repeating-linear-gradient(90deg, #dc2626 0 6px, transparent 6px 11px);
+}
+@keyframes flow-dash {
+  from { background-position: 0 0; }
+  to   { background-position: 22px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash { animation: none; }
+}
+.flow-scroll { scrollbar-width: thin; scrollbar-color: #c7d2fe transparent; }
+.flow-scroll::-webkit-scrollbar { height: 6px; }
+.flow-scroll::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 9999px; }
+.flow-dash-v {
+  background-image: repeating-linear-gradient(180deg, #1a56db 0 6px, transparent 6px 11px);
+  background-size: 2px 22px;
+  animation: flow-dash-v 0.9s linear infinite;
+}
+.flow-dash-v-error {
+  background-image: repeating-linear-gradient(180deg, #dc2626 0 6px, transparent 6px 11px);
+}
+@keyframes flow-dash-v {
+  from { background-position: 0 0; }
+  to   { background-position: 0 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash-v { animation: none; }
+}
+.dark .flow-canvas { background-image: none; }
+
+/* SDLC ring — the loop turns slowly to show the cycle repeating. */
+.sdlc-ring {
+  stroke: #c7d2fe;
+  stroke-dasharray: 8 7;
+  animation: sdlc-turn 3s linear infinite;
+}
+.dark .sdlc-ring { stroke: #1e40af; }
+@keyframes sdlc-turn { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) { .sdlc-ring { animation: none; } }

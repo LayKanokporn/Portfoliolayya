@@ -6,10 +6,12 @@ import {
   FiMail,
   FiLinkedin,
   FiGithub,
+  FiGlobe,
   FiPrinter,
   FiArrowLeft,
   FiCheck,
 } from "react-icons/fi";
+import { CORE_COMPETENCIES } from "@/data/portfolio";
 import { Logo } from "@/components/Logo";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { FloatingHireButton } from "@/components/FloatingHireButton";
@@ -18,7 +20,8 @@ import { DarkModeToggle } from "@/components/DarkModeToggle";
 // ─── DATA ─────────────────────────────────────────────────────────────
 
 const SUMMARY =
-  "ERP Developer & Automation Engineer with First-Class Honors in Computer & Robotics Engineering. Specializing in SAP S/4HANA, Power Automate, UiPath, Blue Prism, and AI-powered document processing. Currently delivering enterprise SAP automation at AIS while operating a self-built LINE Bot production system in parallel.";
+  "AI Automation Specialist — building production workflows with Python, SQL, and workflow orchestration, delivering reporting, document processing, and business automation across enterprise and self-built systems. Self-driven end-to-end delivery — take a requirement, analyze it, plan the approach, build it, flag issues early, propose a solution, and ship — while acting as the communication bridge between business stakeholders and technical implementation. Delivering enterprise SAP S/4HANA automation at AIS (Payment Advice with AI Builder OCR, BG Alert, THOR/SOFR) plus a personal LINE bot project applying the same production discipline: 83% ops cut, 0 silent failures, p95 < 1.5s. Spec-first workflow with pre-mortem analysis before every go-live, and active tracking of new developments in AI, automation, and data platforms. First-Class Honors in Computer & Robotics Engineering.";
+
 
 const EXPERIENCE = [
   {
@@ -26,25 +29,25 @@ const EXPERIENCE = [
     co: "AIS (Advanced Info Service)",
     period: "Sep 2025 – Present",
     bullets: [
-      "Delivered 5 enterprise SAP automations across Finance, Procurement, and Sales (BG Alert, GR Process, Mass Sales Order, THOR/SOFR, Payment Advice with AI Builder OCR).",
+      "Led 7 SAP S/4HANA and RPA automation projects across Finance, Procurement, and Sales — requirements through UAT to production rollout (BG Alert, GR Process, Mass Sales Order, THOR/SOFR, Payment Advice with AI Builder OCR, WHT Certificate Distribution, BG Field Replacement).",
+      "Automated FUE Report generation with PowerShell — converts source Excel workbooks to CSV and produces the recurring business report on a schedule.",
       "Enhanced SAP S/4HANA OB83 to support THOR + SOFR reference rates — redesigned classification using Reference fields instead of date-based logic.",
       "Built end-to-end RPA workflows with exception handling, structured logging, and stakeholder reporting.",
-      "Collaborated with business users on requirements, UAT, and production rollout.",
+      "Acted as the bridge between business users and technical delivery — gathered requirements directly from users, ran UAT, and owned production rollout.",
+      "Took each request from requirement through analysis, planning, and execution to delivery independently — flagging blockers and proposing fixes without waiting on step-by-step direction.",
     ],
-    stack: "UiPath · SAP S/4HANA · SAP Web GUI · SAP Build Process Automation · Power Automate · AI Builder OCR · Excel · Outlook · SQL",
+    stack: "UiPath · SAP S/4HANA · SAP Web GUI · SAP Build Process Automation · Power Automate · AI Builder OCR · PowerShell · Excel · Outlook · SQL",
   },
   {
-    role: "Founder & Solo Builder",
-    co: "Sunrise LINE Bots Suite — Self-built Production System",
+    role: "Personal Project",
+    co: "Sunrise LINE Bots — cafe operations automation (built for own use)",
     period: "2025 – Present",
     bullets: [
-      "Designed, built, deployed and solo-operated a 2-bot LINE OA suite automating end-to-end cafe operations.",
-      "Engineered Reply-200-First webhook (P95 < 1.5s on serverless) with idempotent dedup and defer queue for tasks > 60s.",
-      "Established TRACE/INFO/WARN/ERROR structured logging with persistent error sheet — zero silent failures over 16+ weeks of production.",
-      "Reduced daily bookkeeping + stock entry from ~30 min/day to ~5 min/day (~83% reduction).",
-      "Pattern library (Reply-200-First, idempotent webhook, defer queue) reused directly in enterprise UiPath workflows at AIS.",
+      "Built a 2-bot LINE OA suite automating daily bookkeeping and stock entry for a family cafe — cut from ~30 to ~5 min/day (~83%).",
+      "Applied production patterns end-to-end: idempotent webhook, defer queue, structured logging — zero silent failures over 16+ weeks of daily use.",
+      "Same patterns later reused in enterprise UiPath workflows at AIS.",
     ],
-    stack: "Google Apps Script · LINE Messaging API v2 · Flex Messages · Rich Menu API · Google Sheets · CacheService",
+    stack: "Google Apps Script · LINE Messaging API v2 · Flex Messages · Google Sheets · CacheService",
   },
   {
     role: "Software Engineer",
@@ -89,6 +92,7 @@ const EDUCATION = {
 };
 
 const WORKSHOPS = [
+  "SAP AI-Agentic Tour — Bangkok (Mark9 × SAP, Jul 2026) — Joule Agent & Skill hands-on on SAP Build",
   "SAP Build Process Automation Workshop",
   "SAP Adoption Lab: End-to-End Intelligent Document Processing (AI Core + Document AI)",
   "SAP Adoption Lab: Central Entry Dashboard (Build Work Zone + Mobile Start)",
@@ -97,7 +101,7 @@ const WORKSHOPS = [
 const SKILLS = [
   { group: "Enterprise & SAP", items: "SAP S/4HANA · SAP Build Process Automation · SAP BTP · SAP Document AI · SAP AI Core · SAP Integration Suite · SAP GUI / Web GUI · OData / BAPI · ERP Development" },
   { group: "RPA & Automation", items: "UiPath · Blue Prism · Power Automate (Cloud + Desktop) · Power Apps · Power Fx · Dataverse · AI Builder OCR · Custom Connector · Google Apps Script · LINE Messaging API" },
-  { group: "Programming & Data", items: "Python (Pandas, FastAPI, Pydantic, pytest, asyncio) · C# · JavaScript / TypeScript · SQL · PostgreSQL · MySQL · MongoDB" },
+  { group: "Programming & Data", items: "Python (Pandas, FastAPI, Pydantic, pytest, asyncio) · C# · JavaScript / TypeScript · PowerShell · SQL · PostgreSQL · MySQL · MongoDB" },
   { group: "AI & Document Intelligence", items: "AI Builder OCR · Azure Document Intelligence · AWS Textract · Tesseract · IDP · Computer Vision (YOLOv5/v8, OpenCV) · Claude API · Prompt Engineering" },
   { group: "Process & Consulting", items: "BPMN 2.0 · PDD / SDD writing · ROI / FTE calculation · Root Cause Analysis · Process Discovery · Stakeholder Management" },
   { group: "Cloud / DevOps", items: "AWS (S3, Lambda, IAM, CloudWatch) · Docker · Git / GitHub Actions · REST API · OAuth 2.0 / JWT · Webhook · Postman" },
@@ -188,6 +192,17 @@ export default function ResumePage() {
               <FiMapPin className="text-[#1a56db]" /> Bangkok, Thailand
             </div>
             <div className="flex items-center gap-1.5">
+              <FiGlobe className="text-[#1a56db]" />
+              <a
+                href="https://portfolio-kanokporn.vercel.app/about-me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1a56db]"
+              >
+                portfolio-kanokporn.vercel.app
+              </a>
+            </div>
+            <div className="flex items-center gap-1.5">
               <FiMail className="text-[#1a56db]" />
               <a href="mailto:laybabaka@gmail.com" className="text-[#1a56db]">
                 laybabaka@gmail.com
@@ -221,6 +236,19 @@ export default function ResumePage() {
         {/* Summary */}
         <Section title="Summary">
           <p className="text-[#374151]">{SUMMARY}</p>
+        </Section>
+
+        {/* Core Competencies */}
+        <Section title="Core Competencies">
+          <div className="space-y-1.5">
+            {CORE_COMPETENCIES.map((c) => (
+              <p key={c.group} className="text-[#374151]">
+                <span className="font-medium text-[#111827]">{c.group}</span>
+                {" — "}
+                {c.items}
+              </p>
+            ))}
+          </div>
         </Section>
 
         {/* Experience */}

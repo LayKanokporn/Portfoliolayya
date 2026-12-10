@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import Swal from "sweetalert2";
 import {
@@ -16,6 +17,7 @@ import {
   FiServer,
   FiCpu,
   FiFileText,
+  FiLock,
   FiActivity,
   FiZap,
   FiCheck,
@@ -26,6 +28,7 @@ import {
 import { Logo } from "@/components/Logo";
 import AutomationSimulator from "@/components/AutomationSimulator";
 import { ProjectArt, type ArtTheme } from "@/components/ProjectArt";
+import { GatedDoc } from "@/components/GatedDoc";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { FloatingHireButton } from "@/components/FloatingHireButton";
 import { FloatingTOC } from "@/components/FloatingTOC";
@@ -47,13 +50,13 @@ const NAV_TABS = [
 
 const POSITIONING = {
   intro:
-    "Hi, I'm Kanokporn (Lay), an ERP Developer & Automation Engineer with a Computer & Robotics Engineering degree from Bangkok University — graduated with First-Class Honors.",
+    "Hi, I'm Kanokporn (Lay), an AI Automation Specialist — I build production workflows with Python, SQL, and workflow orchestration across RPA and SAP S/4HANA. Computer & Robotics Engineering · Bangkok University · First-Class Honors.",
   body:
-    "I engineer SAP, RPA, API, and AI together to improve business processes and drive Digital Transformation at enterprise scale — working on SAP S/4HANA financial workflows, SAP Build Process Automation, and end-to-end RPA delivery in production.",
+    "I engineer SAP, RPA, API, and AI together to eliminate manual toil at enterprise scale — working on SAP S/4HANA financial workflows, SAP Build Process Automation, and end-to-end RPA delivery in production. Not just building bots that run, but designing systems where humans steer, agents execute, and outcomes are always accountable.",
   toolkit:
-    "My toolkit spans SAP S/4HANA & BTP, UiPath / Blue Prism / Power Automate, Document AI & IDP, and LLM-based pipelines. I bring an enterprise mindset from ERP work and a builder's mindset from a self-built LINE Bot production system — the same architectural patterns (idempotent webhooks, defer queues, structured logging) reused directly in UiPath workflows at AIS.",
+    "Approaching automation with an AI-augmented mindset — using structured frameworks (Problem Framing, Pre-mortem, Trade-off Thinking) before every deployment. My toolkit spans SAP S/4HANA & BTP, UiPath / Blue Prism / Power Automate, Document AI & IDP, and LLM-based pipelines. The same architectural patterns (idempotent webhooks, defer queues, structured logging) reused directly across enterprise RPA and self-built production systems.",
   quote:
-    "I'm not here to write bots. I'm here to engineer SAP, RPA, API, and AI into business processes that actually move the numbers — with production-grade logging, error handling, and measurable outcomes.",
+    "I don't just write workflows. I design systems where humans steer, agents execute, and outcomes are always accountable — with production-grade logging, error handling, and measurable numbers.",
 };
 
 const TECH_EXPERTISE = [
@@ -68,6 +71,7 @@ const TECH_EXPERTISE = [
 ];
 
 const CAPABILITIES = [
+  { capability: "AI Tool Enablement", impact: "+75% QA productivity (PTT showcase)", href: "#projects" },
   { capability: "Process Discovery", impact: "PDD/SDD authored", href: "#skills" },
   { capability: "RPA Development", impact: "8+ bots in production", href: "#experience" },
   { capability: "SAP Automation", impact: "OB83, THOR/SOFR, BG Alert", href: "#projects" },
@@ -100,6 +104,12 @@ const SKILL_GROUPS = [
     highlights: ["Power Automate AI Builder (OCR)", "SAP Document AI", "Intelligent Document Processing (IDP)"],
   },
   {
+    name: "AI-Augmented Engineering",
+    priority: true,
+    tags: ["Problem Framing", "Pre-mortem Analysis", "Assumption Check", "Trade-off Thinking", "Harness Pattern", "Spec-first Workflow (Research → Plan → Implement)", "Human-in-the-Loop Design", "AI Agent Orchestration", "Structured Prompting", "Multi-agent Design", "Bill Gates Lazy Principle"],
+    highlights: ["Problem Framing", "Harness Pattern", "Spec-first Workflow (Research → Plan → Implement)"],
+  },
+  {
     name: "Process Consulting",
     priority: true,
     tags: ["BPMN 2.0", "Swimlane Diagram", "Process Discovery", "Task Mining", "Value Stream Mapping", "PDD Writing", "SDD Writing", "ROI Calculation", "FTE Saved Calc", "Feasibility Assessment", "Root Cause Analysis", "5 Why / Fishbone", "Workflow Design", "Change Management", "Stakeholder Management", "Agile / Scrum"],
@@ -107,7 +117,7 @@ const SKILL_GROUPS = [
   },
   {
     name: "Programming & Languages",
-    tags: ["Python", "Pandas", "NumPy", "FastAPI", "Pydantic", "pytest", "requests / httpx", "asyncio", "Regex", "Poetry / venv", "C#", "C / C++", "JavaScript / TypeScript", ".NET", "SQL"],
+    tags: ["Python", "Pandas", "NumPy", "FastAPI", "Pydantic", "pytest", "requests / httpx", "asyncio", "Regex", "Poetry / venv", "C#", "C / C++", "JavaScript / TypeScript", ".NET", "SQL", "PowerShell"],
     highlights: ["Python", "Pandas", "FastAPI"],
   },
   {
@@ -153,10 +163,11 @@ const EXPERIENCE = [
     type: "work" as const,
     stack: ["UiPath", "SAP S/4HANA", "SAP Web GUI", "SAP Build Process Automation", "Power Automate", "Power Automate AI Builder (OCR)", "Excel Automation", "Outlook Automation", "SQL"],
     responsibilities: [
-      "Delivered enterprise SAP automation across Finance, Procurement, and Sales domains",
-      "Built end-to-end RPA workflows with exception handling, structured logging, and stakeholder reporting",
+      "Lead 7 SAP S/4HANA and RPA automation projects across Finance, Procurement, and Sales — from requirements through UAT to production rollout, zero post-deploy silent failures",
+      "Apply pre-mortem analysis before every go-live to identify failure points before they reach production",
+      "Build end-to-end RPA workflows with mandatory structured logging (INFO/WARN/ERROR) and finance-owned error paths — every failure actionable, never silent",
+      "Apply Problem Framing (root cause / symptom / constraint separation) during requirement gathering — cleaner scope, fewer UAT surprises",
       "Enhanced SAP S/4HANA financial processes via configuration and integration (THOR / SOFR reference rates)",
-      "Collaborated with business users on requirement gathering, UAT, and production rollout",
     ],
     projects: [
       { name: "BG Alert Automation", detail: "Automated Bank Guarantee expiration monitoring in SAP — classifies 30d / 7d / expired, distributes email alerts. UiPath + SAP Web GUI + Excel + Outlook." },
@@ -164,29 +175,47 @@ const EXPERIENCE = [
       { name: "Mass Sales Order Automation", detail: "High-volume SO creation/updates with optimized business rules. UiPath + SAP SD + SQL." },
       { name: "Market Rate Maintenance (THOR & SOFR)", detail: "Enhanced SAP S/4HANA OB83 — redesigned classification using Reference fields instead of date-based. SAP S/4HANA + API." },
       { name: "Payment Advice Automation (OCR)", detail: "End-to-end Power Automate flow with AI Builder OCR — extract payment data, validate against SAP, auto-distribute. Power Automate + AI Builder + SAP + Outlook." },
+      { name: "WHT Certificate Distribution (in delivery)", detail: "Bot pulls Withholding Tax certificates from SAP, renders PDF per vendor, and emails them. External vendors require the bot to downgrade the Microsoft Purview sensitivity label from Internal to General through the real UI, because DLP blocks external send otherwise and API-set labels are reverted by policy. Row-level checkpoint CSV keeps remarks durable if the run is killed mid-way. UiPath + SAP + Outlook COM + Purview/MIP." },
+      { name: "FUE Report Automation", detail: "Recurring business report generation driven by PowerShell — converts source Excel workbooks to CSV and produces the FUE report on a schedule, replacing a manual export-and-reformat step. PowerShell + Excel + scheduled task." },
+      { name: "BG Field Replacement Bot (in delivery)", detail: "Mass field maintenance on Bank Guarantee records in SAP Web GUI. Read-before-write decision gate per field makes re-runs idempotent, and row-level filtering replaced an all-or-nothing guard that used to discard a whole batch on one unsupported field. Credentials moved out of the config workbook into environment variables. UiPath + SAP Web GUI + Excel + PowerShell preflight." },
     ],
   },
   {
-    role: "Founder & Solo Builder",
-    company: "Sunrise LINE Bots Suite — Self-built Production System",
+    role: "Personal Project",
+    company: "Sunrise LINE Bots — cafe operations automation (built for own use)",
     period: "2025 – Present",
-    duration: "16+ weeks in production",
+    duration: "In daily use 16+ weeks",
     location: "Bangkok, Thailand",
     active: true,
     type: "work" as const,
-    stack: ["Google Apps Script", "LINE Messaging API v2", "Flex Messages", "Rich Menu API", "Google Sheets", "CacheService", "JavaScript ES6+"],
+    stack: ["Google Apps Script", "LINE Messaging API v2", "Flex Messages", "Google Sheets", "CacheService"],
     responsibilities: [
-      "Designed, built, deployed, and operated solo a 2-bot LINE OA suite automating end-to-end daily cafe operations",
-      "Engineered Reply-200-First webhook architecture — sustained P95 under 1.5s on serverless runtime",
-      "Built idempotent webhook processing with CacheService-based deduplication",
-      "Implemented defer queue pattern for tasks > 60s (slip OCR) with retry + dead-letter handling",
-      "Established structured logging (TRACE/INFO/WARN/ERROR) with persistent error sheet",
-      "Reduced daily bookkeeping + stock entry from ~30 min/day to ~5 min/day (~83%)",
-      "Pattern library reused directly in enterprise UiPath workflows at AIS",
+      "Built a 2-bot LINE OA suite to automate daily bookkeeping and stock entry for a family cafe — cut from ~30 to ~5 min/day (~83%)",
+      "Applied production patterns end-to-end: idempotent webhook with dedup, defer queue for long tasks, structured logging with error sheet — zero silent failures",
+      "Same patterns later reused in enterprise UiPath workflows at AIS",
     ],
     projects: [
       { name: "KaiJa Bot", detail: "Expense tracking, customer order intake, slip OCR pipeline, per-user state machine, Thai NL keyword detection." },
       { name: "Stock Sunrise", detail: "Stock management, Flex-based reporting, 3-tab Rich Menu (Switch Alias API), adaptive renderer with size guard + text fallback." },
+    ],
+  },
+  {
+    role: "Solo Builder — Internal Tooling",
+    company: "Self-built Engineering Systems",
+    period: "2025 – Present",
+    duration: "Ongoing",
+    location: "Bangkok, Thailand",
+    active: true,
+    type: "work" as const,
+    stack: ["PowerShell 5.1", "Python", "Pandas", "Claude Agent SDK", "Markdown-driven config", "Windows automation"],
+    responsibilities: [
+      "Built the tooling layer around my own delivery work — context recovery, quality gates, and recurring data pipelines",
+      "Treated internal tools as production software: structured logging, encoding contracts, and validated failure paths",
+    ],
+    projects: [
+      { name: "Multi-Agent Quality-Gate System", detail: "Orchestrator/specialist/critic agent topology on the Claude Agent SDK. A single orchestrator delegates to specialists (documentation, RPA design, test authoring, log analysis) and every deliverable passes a separate critic agent that returns PASS/FAIL with reasons before it reaches me — the critic cannot edit, so review stays independent of authorship. Delegations are appended to a worklog so duplicate work is caught before it starts." },
+      { name: "RPA Launcher & WIP Context System", detail: "PowerShell launcher plus a session-start hook that solves context loss between projects: each project carries a WIP file (goal / where it stopped / next step / traps) keyed to its session id, so resuming a bot after two weeks starts from state instead of from scratch." },
+      { name: "STM / SA2555 Statement Pipeline", detail: "Python pipeline that normalizes multi-account bank statements into a monthly income/expense view, with recurring-transaction rules kept in external JSON so classification changes need no code edit. Runs against real financial data — kept deliberately off any public repository." },
     ],
   },
   {
@@ -197,14 +226,16 @@ const EXPERIENCE = [
     location: "Bangkok, Thailand",
     active: false,
     type: "work" as const,
-    stack: ["Python", "YOLOv5", "OpenCV", "EasyOCR", "GPS", "REST API", "PostgreSQL"],
+    stack: ["Python", "YOLOv5", "OpenCV", "EasyOCR", "GPS", "REST API", "PostgreSQL", "LLM Tools", "AI Code Review"],
     responsibilities: [
+      "Built and presented AI Code Assistant for QA at company-wide YOU&AI Forward Together showcase — +75% QA productivity, 5-20% release-cycle cost reduction",
       "Developed AI-integrated automation for industrial traffic detection",
       "Built YOLOv5-based traffic light detection system with GPS coordination",
       "Led API integrations and data pipeline automation across backend services",
     ],
     projects: [
-      { name: "Real-time Computer Vision Pipeline", detail: "YOLOv5 + OCR + GPS for traffic light detection on Thai traffic scenarios." },
+      { name: "AI Code Assistant for QA", detail: "LLM-powered code review offloading routine QA checks (lint, vulnerability scan, convention review) from senior reviewers. +75% QA productivity — presented live at PTT Digital AI showcase." },
+      { name: "Real-time Computer Vision Pipeline", detail: "YOLOv5 + OCR + GPS for traffic light detection on Thai traffic scenarios.", gatedSlug: "traffic-light-cv" },
       { name: "API Integration & Data Pipeline", detail: "Automated backend data flows between internal services." },
     ],
   },
@@ -223,9 +254,9 @@ const EXPERIENCE = [
       "Integrated external systems via REST API with secure HMAC signature authentication",
     ],
     projects: [
-      { name: "Web Data Scraping Automation", detail: "Automated extraction of product/stock data from E-Commerce sites. Blue Prism + Web Automation." },
-      { name: "Real-time Inventory Update via API", detail: "API integration for real-time stock synchronization. Blue Prism + REST API + JSON." },
-      { name: "SAP Data Entry Automation", detail: "Automated keying of product data into SAP. Blue Prism + SAP GUI." },
+      { name: "Web Data Scraping Automation", detail: "Automated extraction of product/stock data from E-Commerce sites. Blue Prism + Web Automation.", gatedSlug: "rpa-project-ptt" },
+      { name: "Real-time Inventory Update via API", detail: "API integration for real-time stock synchronization. Blue Prism + REST API + JSON.", gatedSlug: "rpa-project-ptt" },
+      { name: "SAP Data Entry Automation", detail: "Automated keying of product data into SAP. Blue Prism + SAP GUI.", gatedSlug: "rpa-project-ptt" },
     ],
   },
   {
@@ -243,7 +274,7 @@ const EXPERIENCE = [
       "Used Roboflow for dataset management, augmentation, and model optimization",
     ],
     projects: [
-      { name: "Elephant Detection & Alert System (5G Smart Pole)", detail: "Benchmarked YOLOv5s vs SSD vs Faster R-CNN for accuracy/latency trade-off." },
+      { name: "Elephant Detection & Alert System (5G Smart Pole)", detail: "Benchmarked YOLOv5s vs SSD vs Faster R-CNN for accuracy/latency trade-off.", gatedSlug: "intern-elephant-detection" },
     ],
   },
   {
@@ -261,8 +292,8 @@ const EXPERIENCE = [
       "Strong foundation across embedded systems, databases, AI/ML, and software engineering",
     ],
     projects: [
-      { name: "Senior Project: Smart Pill Dispenser", detail: "IoT medication dispenser — PostgreSQL backend, C# REST API, LVGL embedded UI, PlatformIO firmware." },
-      { name: "Purchase Reader Bot (UiPath)", detail: "Automated data extraction from purchase orders using UiPath + OCR." },
+      { name: "Senior Project: Smart Pill Dispenser", detail: "IoT medication dispenser — PostgreSQL backend, C# REST API, LVGL embedded UI, PlatformIO firmware.", doc: "/docs/senior-project-smart-pill-dispenser.pdf" },
+      { name: "Purchase Reader Bot (UiPath)", detail: "Automated data extraction from purchase orders using UiPath + OCR.", doc: "/docs/rpa-project-bu.pdf" },
       { name: "Logistics Management System", detail: "Console application — C programming." },
       { name: "Bus Schedule System", detail: "Relational schema + queries — MySQL." },
       { name: "Smart Farm Watering System", detail: "Sensor-driven irrigation — Arduino." },
@@ -288,16 +319,16 @@ const PROJECTS: {
   features: string[];
   tech: string[];
   stats: { v: string; l: string }[];
-  links: { kind: string; href: string; label: string }[];
+  links: { kind: string; href?: string; gatedSlug?: string; label: string }[];
 }[] = [
   {
     accent: "border-l-blue-600",
-    name: "Sunrise LINE Bots Suite — Self-built Production System",
-    role: "Founder & Solo Builder · 2025 – Present",
-    category: "Personal · Production System",
+    name: "Sunrise LINE Bots",
+    role: "Personal project · 2025 – Present",
+    category: "Personal project",
     image: "/project-sunrise.jpg",
     art: "bot",
-    desc: "End-to-end 2-bot LINE OA suite (KaiJa + Stock Sunrise) automating daily cafe operations — expense tracking, stock management, customer order intake, slip OCR payment, and Flex-based reporting. Designed, built, deployed, and operated solo.",
+    desc: "2-bot LINE OA suite (KaiJa + Stock Sunrise) I built for a family cafe — expense tracking, stock management, order intake, slip OCR, and Flex-based reporting.",
     impact: {
       before: "Daily bookkeeping + stock entry took ~30 min/day with frequent missed records.",
       after: "Reduced to ~5 min/day with zero silent webhook failures over 16+ weeks of continuous operation.",
@@ -428,7 +459,10 @@ const PROJECTS: {
     ],
     tech: ["YOLOv5", "Python", "OpenCV", "EasyOCR", "Geopy", "GPS"],
     stats: [{ v: "92.5%", l: "Model accuracy" }, { v: "↓65%", l: "False alarms" }, { v: "120h", l: "Saved / month" }],
-    links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
+    links: [
+      { kind: "doc", gatedSlug: "traffic-light-cv", label: "Project document" },
+      { kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" },
+    ],
   },
   {
     accent: "border-l-violet-500",
@@ -474,7 +508,9 @@ const PROJECTS: {
     ],
     tech: ["Python", "REST API", "JSON", "CronJob", "PostgreSQL"],
     stats: [{ v: "0", l: "Oversell incidents" }, { v: "↓100%", l: "Manual work" }, { v: "99.9%", l: "Reliability" }],
-    links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
+    links: [
+      { kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" },
+    ],
   },
   {
     accent: "border-l-orange-500",
@@ -497,11 +533,105 @@ const PROJECTS: {
     ],
     tech: ["PostgreSQL", "C#", "LVGL", "IoT", "Stepper Motor", "RTC", "PlatformIO"],
     stats: [{ v: "95%", l: "Adherence rate" }, { v: "Faculty", l: "Award" }, { v: "↓60%", l: "Missed doses" }],
+    links: [
+      { kind: "doc", href: "/docs/senior-project-smart-pill-dispenser.pdf", label: "Project document" },
+      { kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" },
+    ],
+  },
+  {
+    accent: "border-l-rose-500",
+    name: "WHT Certificate Distribution",
+    role: "ERP Developer · AIS · Sep 2025 – Present",
+    category: "SAP · Compliance Automation · In delivery",
+    image: "",
+    art: "document-ocr",
+    desc: "Bot pulls Withholding Tax certificates from SAP, renders a PDF per vendor, and emails it out — internal recipients through standard Outlook automation, external vendors through a path that clears Microsoft Purview DLP first.",
+    impact: {
+      before: "External vendor emails were blocked outright — the default Purview sensitivity label is Internal, and setting the label via API is silently reverted by policy, so nothing reached vendors.",
+      after: "Bot drives the real Outlook UI to downgrade the label to General before sending externally, unblocking vendor delivery, with a row-level checkpoint CSV so remarks survive a mid-batch crash.",
+    },
+    features: [
+      "SAP extraction + per-vendor PDF rendering",
+      "Domain-based split: internal Outlook automation vs external COM path",
+      "UI-driven Purview/MIP sensitivity label downgrade (API-set labels get reverted by policy)",
+      "Send via Outlook COM with retry",
+      "Row-level checkpoint CSV — remarks durable across a mid-run kill",
+    ],
+    tech: ["UiPath", "SAP", "Outlook COM", "Microsoft Purview / MIP"],
+    stats: [{ v: "Unblocked", l: "External delivery" }, { v: "Row-level", l: "Crash recovery" }, { v: "In delivery", l: "Status" }],
+    links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
+  },
+  {
+    accent: "border-l-cyan-600",
+    name: "BG Field Replacement Bot",
+    role: "ERP Developer · AIS · Sep 2025 – Present",
+    category: "SAP Web GUI · Mass Data Maintenance · In delivery",
+    image: "",
+    art: "sap-monitor",
+    desc: "Mass field maintenance on Bank Guarantee records in SAP Web GUI, rebuilt for safe re-runs after the original bot had never completed a successful production pass.",
+    impact: {
+      before: "A single unsupported field aborted the entire batch, and re-running the bot risked overwriting fields that were already correct — no way to tell what a re-run would actually touch.",
+      after: "Read-before-write decision gate per field (write / match / skip-already / skip-mismatch / dry-run) makes every re-run idempotent, and per-row filtering means one bad field only drops one row instead of the whole batch.",
+    },
+    features: [
+      "Read-before-write decision gate per field with explicit verdicts",
+      "Per-row field filtering — replaces an all-or-nothing guard",
+      "Dry-run mode plus a PowerShell preflight check before any write",
+      "Plaintext credentials removed from config workbook, moved to environment variables",
+      "Structured logging across login, resolve-environment, and field-write steps",
+    ],
+    tech: ["UiPath", "SAP Web GUI", "Excel", "PowerShell"],
+    stats: [{ v: "Idempotent", l: "Safe re-run" }, { v: "Per-row", l: "Failure isolation" }, { v: "In delivery", l: "Status" }],
+    links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
+  },
+  {
+    accent: "border-l-indigo-600",
+    name: "Multi-Agent Quality-Gate System",
+    role: "Solo Builder · Internal Tooling · 2025 – Present",
+    category: "AI Orchestration · Self-built",
+    image: "",
+    art: "pipeline",
+    desc: "Orchestrator / specialist / critic agent topology on the Claude Agent SDK, built to keep my own delivery quality consistent without me manually re-reviewing every output.",
+    impact: {
+      before: "Delegated work (docs, RPA design, test cases, log analysis) had no consistent quality check before it reached me — review quality depended on how carefully I re-read each output myself.",
+      after: "Every deliverable passes an independent, read-only critic agent that returns PASS/FAIL with reasons before it reaches me, and a worklog flags duplicate delegation before it starts.",
+    },
+    features: [
+      "Orchestrator delegates to specialist agents (docs, RPA design, test authoring, log analysis)",
+      "Independent critic agent — read-only, cannot edit, review stays separate from authorship",
+      "PASS/FAIL verdict with explicit reasons per deliverable",
+      "Worklog cross-check catches duplicate delegation before it starts",
+    ],
+    tech: ["Claude Agent SDK", "Markdown-driven config", "PowerShell"],
+    stats: [{ v: "PASS/FAIL", l: "Gate per deliverable" }, { v: "Read-only", l: "Critic isolation" }, { v: "Worklog", l: "Duplicate guard" }],
+    links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
+  },
+  {
+    accent: "border-l-slate-500",
+    name: "RPA Launcher & WIP Context System",
+    role: "Solo Builder · Internal Tooling · 2025 – Present",
+    category: "Windows Automation · Developer Tooling",
+    image: "",
+    art: "iot",
+    desc: "PowerShell launcher plus a session-start hook that solves context loss between RPA projects worked on over days or weeks.",
+    impact: {
+      before: "Switching between RPA projects meant losing track of where each bot was left — which selectors were fixed, what was still broken, what the next step was.",
+      after: "Each project carries a WIP file (goal / where it stopped / next step / traps) keyed to its session id, so resuming a bot after two weeks starts from recorded state instead of from scratch.",
+    },
+    features: [
+      "Menu-driven project launcher — select, cd, resume in one step",
+      "Slash command writes a structured WIP file + session id on park",
+      "Session-start hook auto-reads the current project's WIP file",
+      "UTF-8 BOM encoding contract enforced — prevents silent Thai-text key lookup failures",
+    ],
+    tech: ["PowerShell 5.1", "Markdown", "Windows"],
+    stats: [{ v: "Zero", l: "Context loss on resume" }, { v: "Session-linked", l: "WIP state" }, { v: "Self-built", l: "Status" }],
     links: [{ kind: "github", href: "https://github.com/LayKanokporn", label: "GitHub" }],
   },
 ];
 
 const CERTIFICATIONS = [
+  { title: "SAP AI-Agentic Tour — Bangkok", issuer: "Mark9 × SAP", date: "Jul 2026", level: "Workshop", skills: ["Joule Agent", "Joule Skill", "SAP Build", "Agentic AI"] },
   { title: "UiPath RPA Developer Foundation", issuer: "UiPath Academy", date: "2023", level: "Foundation", skills: ["Process Automation", "Studio Development", "Orchestrator"] },
   { title: "Blue Prism Developer Certification", issuer: "Blue Prism University", date: "2023", level: "Professional", skills: ["Process Studio", "Object Studio", "Control Room"] },
   { title: "Python for Automation & Data Science", issuer: "Coursera", date: "2022", level: "Intermediate", skills: ["Pandas", "NumPy", "Automation Scripts"] },
@@ -732,6 +862,35 @@ export default function PortfolioPage() {
                     </div>
                     <div className="text-[10px] sm:text-[11px] opacity-85 mt-0.5">
                       PTT Digital · YOU&AI Forward Together · AI Code Assistant for QA (+75% productivity)
+                    </div>
+                  </div>
+                </div>
+              </a>
+
+              {/* SAP AI-Agentic Tour Bangkok — workshop attendance proof photo */}
+              <a
+                href="#certifications"
+                className="mt-3 block group relative rounded-md overflow-hidden border border-[#e5e7eb] hover:border-[#1a56db]/40 transition-all"
+              >
+                <div className="relative min-h-[220px] sm:min-h-[320px] bg-gradient-to-br from-[#0c2463] to-[#1a5fb4]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/event-sap-agentic-tour.jpg"
+                    alt="Lay at SAP AI-Agentic Tour Bangkok, hosted by Mark9 and SAP, at the SAP Bangkok office"
+                    className="absolute inset-0 w-full h-full object-contain opacity-95 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500"
+                    onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+                  <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 text-[9px] uppercase tracking-wider px-2 py-1 rounded bg-black/40 backdrop-blur-sm text-white border border-white/20">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    Workshop attended
+                  </div>
+                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                    <div className="text-[11.5px] sm:text-[13px] font-medium leading-tight">
+                      SAP AI-Agentic Tour — Bangkok
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] opacity-85 mt-0.5">
+                      AIS · Mark9 × SAP · Joule Agent &amp; Skill hands-on on SAP Build — Jul 2026
                     </div>
                   </div>
                 </div>
@@ -984,19 +1143,40 @@ export default function PortfolioPage() {
                   </h4>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {e.projects.map((p) => (
+                      "gatedSlug" in p && p.gatedSlug ? (
+                      <GatedDoc
+                        key={p.name}
+                        slug={p.gatedSlug as string}
+                        className="group block w-full text-left p-2.5 rounded-md border border-[#e5e7eb] bg-[#f8faff] hover:border-[#1a56db]/40 hover:bg-[#e0e7ff] transition-colors"
+                      >
+                        <span className="flex items-start justify-between gap-1 mb-0.5">
+                          <span className="text-[12px] font-medium text-[#111827] group-hover:text-[#1a56db] transition-colors leading-snug">
+                            {p.name}
+                          </span>
+                          <FiLock className="text-[#9ca3af] group-hover:text-[#1a56db] transition-all shrink-0 mt-0.5 text-[11px]" />
+                        </span>
+                        <span className="block text-[11px] text-[#6b7280] leading-relaxed">{p.detail}</span>
+                      </GatedDoc>
+                      ) : (
                       <a
                         key={p.name}
-                        href="#projects"
+                        href={"doc" in p && p.doc ? (p.doc as string) : "#projects"}
+                        {...("doc" in p && p.doc ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="group block p-2.5 rounded-md border border-[#e5e7eb] bg-[#f8faff] hover:border-[#1a56db]/40 hover:bg-[#e0e7ff] transition-colors"
                       >
                         <div className="flex items-start justify-between gap-1 mb-0.5">
                           <div className="text-[12px] font-medium text-[#111827] group-hover:text-[#1a56db] transition-colors leading-snug">
                             {p.name}
                           </div>
+                          {"doc" in p && p.doc ? (
+                            <FiFileText className="text-[#9ca3af] group-hover:text-[#1a56db] transition-all shrink-0 mt-0.5 text-[11px]" />
+                          ) : (
                           <FiArrowRight className="text-[#9ca3af] group-hover:text-[#1a56db] group-hover:translate-x-0.5 transition-all shrink-0 mt-0.5 text-[11px]" />
+                          )}
                         </div>
                         <div className="text-[11px] text-[#6b7280] leading-relaxed">{p.detail}</div>
                       </a>
+                      )
                     ))}
                   </div>
                 </div>
@@ -1053,10 +1233,12 @@ export default function PortfolioPage() {
               <div className="relative w-full h-44 bg-[#f8faff] dark:bg-[#0a0f1e] border-b border-[#e5e7eb] dark:border-[#1e293b] overflow-hidden">
                 <ProjectArt theme={p.art} ariaLabel={p.name} />
                 {p.image && (
-                  <img
+                  <Image
                     src={p.image}
                     alt={p.name}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
                     onError={(e) => { e.currentTarget.style.display = "none"; }}
                   />
                 )}
@@ -1132,18 +1314,28 @@ export default function PortfolioPage() {
                     ))}
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    {p.links.map((lk) => (
-                      <a
-                        key={lk.kind}
-                        href={lk.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-[#1a56db] hover:underline"
-                      >
-                        {lk.kind === "github" ? <FiGithub /> : <FiExternalLink />}
-                        {lk.label}
-                      </a>
-                    ))}
+                    {p.links.map((lk) =>
+                      "gatedSlug" in lk && lk.gatedSlug ? (
+                        <GatedDoc
+                          key={lk.kind}
+                          slug={lk.gatedSlug as string}
+                          className="inline-flex items-center gap-1 text-[11px] text-[#1a56db] hover:underline"
+                        >
+                          <FiLock /> {lk.label}
+                        </GatedDoc>
+                      ) : (
+                        <a
+                          key={lk.kind}
+                          href={lk.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#1a56db] hover:underline"
+                        >
+                          {lk.kind === "github" ? <FiGithub /> : lk.kind === "doc" ? <FiFileText /> : <FiExternalLink />}
+                          {lk.label}
+                        </a>
+                      )
+                    )}
                   </div>
                 </div>
               </div>
