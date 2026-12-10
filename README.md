@@ -1,5 +1,7 @@
 # Portfolio - Kanokporn (Lay) Hudsree
 
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-06b6d4?logo=tailwindcss&logoColor=white) ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
+
 Personal portfolio of an ERP Developer and Automation Engineer: SAP S/4HANA, UiPath, Power Platform, and Python/computer-vision side projects. Every project card has a "View details" modal that shows the end-to-end flow and the tools used.
 
 **Live:** https://portfolio-lay-ya-alpha.vercel.app/
